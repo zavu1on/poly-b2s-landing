@@ -58,7 +58,6 @@ img {
   display: block;
 }
 
-/* Хедер */
 .header {
   position: sticky;
   top: 0;
@@ -154,7 +153,6 @@ img {
   }
 }
 
-/* Общее */
 .main {
   flex: 1;
 }
@@ -175,7 +173,6 @@ section {
   }
 }
 
-/* Hero */
 .hero {
   display: flex;
   align-items: center;
@@ -253,14 +250,24 @@ section {
     font-size: 38px;
   }
 
+  .hero {
+    align-items: flex-start;
+    gap: 28px;
+  }
+
   .hero__mark {
-    width: 180px;
-    height: 180px;
-    padding: 18px;
+    order: -1;
+    width: 112px;
+    height: auto;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .hero__logo-mark {
+    height: auto;
   }
 }
 
-/*  Проблема / решение  */
 .problem {
   background-color: var(--b2s-white);
 }
@@ -317,7 +324,6 @@ section {
   }
 }
 
-/* Продукт */
 .product {
   background-color: var(--b2s-light);
 }
@@ -410,7 +416,6 @@ section {
   }
 }
 
-/* Технологии */
 .tech {
   background-color: var(--b2s-white);
 }
@@ -441,7 +446,6 @@ section {
   }
 }
 
-/* Конкуренты */
 .competitors {
   background-color: var(--b2s-light);
 }
@@ -474,7 +478,6 @@ section {
   }
 }
 
-/* Таблицы (конкуренты + тарифы) */
 .table-wrap {
   overflow-x: auto;
 }
@@ -516,7 +519,6 @@ section {
   font-weight: 700;
 }
 
-/* Рынок */
 .market {
   background-color: var(--b2s-white);
 }
@@ -572,7 +574,6 @@ section {
   color: var(--b2s-dark);
 }
 
-/* Тарифы */
 .pricing {
   background-color: var(--b2s-light);
 }
@@ -583,7 +584,6 @@ section {
   font-size: 15px;
 }
 
-/* Команда */
 .team {
   background-color: var(--b2s-white);
 }
@@ -640,7 +640,6 @@ section {
   }
 }
 
-/* Лабораторные */
 .labs {
   background-color: var(--b2s-light);
 }
@@ -668,7 +667,6 @@ section {
   color: var(--b2s-dark);
 }
 
-/* Футер */
 .footer {
   display: flex;
   flex-wrap: wrap;
