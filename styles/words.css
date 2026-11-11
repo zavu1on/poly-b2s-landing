@@ -1,0 +1,132 @@
+.words {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px;
+  background-color: #f8ebb7;
+  color: #4a2e12;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.words__output {
+  min-height: 72px;
+  padding: 16px 24px;
+  border: 2px solid #b3382c;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.words__output-word {
+  margin-right: 0.4em;
+}
+
+.words__layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.words__source {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 420px;
+  padding: 24px 0 24px 24px;
+  border: 2px solid #4a2e12;
+}
+
+.words__source--over,
+.words__field--over {
+  background-color: rgba(74, 46, 18, 0.08);
+}
+
+.words__workspace {
+  min-width: 0;
+}
+
+.words__controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.words__input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 0;
+  background-color: #a09677;
+  color: #2c1a08;
+  font: inherit;
+  font-size: 18px;
+}
+
+.words__button {
+  padding: 6px 20px;
+  border: 0;
+  background-color: #d9d3c4;
+  color: #2c1a08;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.words__button:hover {
+  background-color: #c4bca8;
+}
+
+.words__field {
+  position: relative;
+  height: 420px;
+  border: 2px solid #2b4fb8;
+  overflow: hidden;
+}
+
+.word {
+  --word-bg: #a8d98f;
+  --word-border: transparent;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 140px;
+  padding: 6px 20px 6px 28px;
+  border: 3px solid var(--word-border);
+  border-radius: 999px 0 0 999px;
+  background-color: var(--word-bg);
+  color: #1f1409;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: grab;
+  user-select: none;
+}
+
+.word--dragging {
+  opacity: 0.4;
+}
+
+.word--in-field {
+  position: absolute;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .words {
+    padding: 24px 16px;
+  }
+
+  .words__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .words__source {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .words__controls {
+    gap: 12px;
+  }
+}

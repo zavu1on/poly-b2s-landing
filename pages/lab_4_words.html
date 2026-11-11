@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../styles/index.css">
+  <link rel="stylesheet" href="../styles/words.css">
+  <title>Лабораторная работа №4. Слова</title>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="../index.html">B2S</a>
+
+    <input type="checkbox" class="header__burger-toggle" id="burger-toggle">
+    <label class="header__burger" for="burger-toggle">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="header__nav">
+      <ul class="header__nav-list">
+        <li class="header__nav-item"><a class="header__nav-link" href="../index.html">На главную</a></li>
+        <li class="header__nav-item"><a class="header__nav-link" href="../index.html#labs">К лабораторным</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="words">
+    <section class="words__output"></section>
+
+    <div class="words__layout">
+      <aside class="words__source"></aside>
+
+      <section class="words__workspace">
+        <form class="words__controls">
+          <input class="words__input" type="text" name="text"
+            value="лес - бочка-бык- крик - 3 - Бок - 20">
+          <button class="words__button" type="submit">Разобрать</button>
+        </form>
+        <div class="words__field"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="footer__logo">B2S</span>
+      <p class="footer__text">Branch to Start - учебный проект, СПбПУ</p>
+    </div>
+    <div class="footer__contacts">
+      <a href="../index.html">На главную</a>
+    </div>
+  </footer>
+
+  <script src="../scripts/words.js"></script>
+</body>
+</html>
