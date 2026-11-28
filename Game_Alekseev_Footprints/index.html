@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Следы — заставка</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/index.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__inner">
+        <a class="logo" href="index.html" aria-label="Следы — на главную">
+          <span class="logo__mark"></span>
+          Следы
+        </a>
+        <nav class="nav" aria-label="Основное меню">
+          <ul class="nav__list">
+            <li><a class="nav__link nav__link--active" href="index.html">Заставка</a></li>
+            <li><a class="nav__link" href="pages/rating.html">Рейтинг</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="intro">
+      <section class="intro__case">
+        <p class="intro__number">Дело № <span class="intro__case-id">0417</span> · совершенно секретно</p>
+        <h1 class="intro__title">Следы</h1>
+        <p class="intro__lead">
+          На месте происшествия собраны отпечатки. Одни оставило то же существо, что и образец
+          из картотеки, но их повернули, затоптали и испачкали. Другие подброшены. Отличите
+          настоящие следы от подделок, пока не истекло время.
+        </p>
+
+        <form class="login" novalidate>
+          <label class="login__label" for="player-name">Следователь</label>
+          <div class="login__row">
+            <input
+              class="login__input"
+              id="player-name"
+              name="name"
+              type="text"
+              maxlength="20"
+              autocomplete="nickname"
+              placeholder="Ваше имя"
+              required
+            />
+            <button class="button login__submit" type="submit">Открыть дело</button>
+          </div>
+          <p class="login__error" aria-live="polite"></p>
+          <p class="login__known" hidden></p>
+        </form>
+      </section>
+
+      <figure class="exhibit">
+        <span class="exhibit__tag">Улика № <span class="exhibit__index">1</span></span>
+        <div class="exhibit__frame"></div>
+        <figcaption class="exhibit__caption">Образец из картотеки</figcaption>
+      </figure>
+
+      <section class="protocol" aria-labelledby="protocol-title">
+        <h2 class="protocol__title" id="protocol-title">Протокол расследования</h2>
+        <ol class="protocol__list">
+          <li class="protocol__item">
+            <span class="protocol__step">I</span>
+            <div class="protocol__body">
+              <h3 class="protocol__name">Опознание</h3>
+              <p class="protocol__text">
+                Сравните улики с образцом и отметьте те, о которых спрашивает задание.
+                Следы бывают повернуты и испачканы.
+              </p>
+            </div>
+            <span class="protocol__control">двойной клик</span>
+          </li>
+          <li class="protocol__item">
+            <span class="protocol__step">II</span>
+            <div class="protocol__body">
+              <h3 class="protocol__name">Маска</h3>
+              <p class="protocol__text">
+                Улики закрыты маской-помехой и дрейфуют по столу. Наведите лупу, чтобы
+                рассмотреть след, и перетащите совпадения в лоток.
+              </p>
+            </div>
+            <span class="protocol__control">наведение и перетаскивание</span>
+          </li>
+          <li class="protocol__item">
+            <span class="protocol__step">III</span>
+            <div class="protocol__body">
+              <h3 class="protocol__name">Сортировка</h3>
+              <p class="protocol__text">
+                Новые следы падают в картотеку все быстрее. Направьте каждый к своему
+                эталону, а подделки отправьте в брак.
+              </p>
+            </div>
+            <span class="protocol__control">клавиши ← → 1–4, пробел</span>
+          </li>
+        </ol>
+        <p class="protocol__note">
+          За верный ответ начисляется 10 очков, за ошибку снимается 5, и обе величины
+          умножаются на номер уровня. Оставшиеся секунды превращаются в бонус. Пять ошибок или
+          истекшее время означают провал уровня, а следующий уровень открывается только после
+          успешного прохождения предыдущего.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span>Курсовая работа «Верстка и прототипирование сайтов»</span>
+        <span>Алексеев, СПбПУ, 2026</span>
+      </div>
+    </footer>
+
+    <script src="scripts/prints.js"></script>
+    <script src="scripts/storage.js"></script>
+    <script src="scripts/index.js"></script>
+  </body>
+</html>

@@ -82,7 +82,7 @@ const createAnswer = (answer, question, item) => {
   }
 
   block.addEventListener("click", () => pick(block, answer, item));
-  
+
   return block;
 };
 
@@ -94,7 +94,7 @@ const showNext = () => {
     end.hidden = false;
     return;
   }
-  
+
   const question = queue[current];
   const item = document.createElement("li");
 
@@ -126,7 +126,7 @@ const pick = (block, answer, item) => {
 
   block.classList.add("answer--shake");
   block.addEventListener("animationend", () => block.classList.remove("answer--shake"));
-  
+
   if (correct) block.classList.add("answer--open");
 
   setTimeout(() => {
@@ -165,7 +165,7 @@ list.addEventListener("click", (event) => {
 
   const question = queue[item.dataset.index];
   const solution = document.createElement("div");
-  
+
   solution.className = "answer question__solution";
   solution.innerHTML = '<p class="answer__text"></p><p class="answer__note"></p>';
   solution.children[0].textContent = question.answers
@@ -176,4 +176,4 @@ list.addEventListener("click", (event) => {
   item.append(solution);
 });
 
-document.addEventListener("DOMContentLoaded", () => showNext())
+document.addEventListener("DOMContentLoaded", () => showNext());

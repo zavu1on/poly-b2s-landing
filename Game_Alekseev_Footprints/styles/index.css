@@ -1,0 +1,262 @@
+.intro {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas:
+    "case exhibit"
+    "protocol protocol";
+  column-gap: 64px;
+  row-gap: 56px;
+}
+
+.intro__case {
+  grid-area: case;
+}
+
+.intro__number {
+  font-family: var(--font-mono);
+  font-size: var(--fs-s);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.intro__title {
+  margin: 4px 0 16px;
+  font-family: var(--font-head);
+  font-size: var(--fs-4xl);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.intro__lead {
+  max-width: 34em;
+  font-size: var(--fs-l);
+  line-height: 1.5;
+}
+
+.login {
+  margin-top: 36px;
+  max-width: 520px;
+}
+
+.login__label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login__row {
+  display: flex;
+}
+
+.login__input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-right: 0;
+  background-color: var(--sheet);
+  font-family: var(--font-mono);
+  font-size: var(--fs-l);
+  color: var(--ink);
+}
+
+.login__input:focus {
+  outline: none;
+  background-color: #fff;
+}
+
+.login__input--invalid {
+  border-color: var(--red);
+  animation: shake 0.35s;
+}
+
+.login__error {
+  min-height: 1.5em;
+  margin-top: 6px;
+  font-size: var(--fs-s);
+  color: var(--red);
+}
+
+.login__known {
+  font-family: var(--font-mono);
+  font-size: var(--fs-s);
+  color: var(--ink-soft);
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.exhibit {
+  grid-area: exhibit;
+  position: relative;
+  align-self: start;
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--ink);
+  background-color: var(--sheet);
+  transform: rotate(2.5deg);
+}
+
+.exhibit::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: 40px;
+  width: 14px;
+  height: 44px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 7px;
+}
+
+.exhibit__tag {
+  position: absolute;
+  top: -14px;
+  left: 18px;
+  padding: 2px 10px;
+  background-color: var(--folder);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.exhibit__frame {
+  border: 1px solid var(--rule);
+  aspect-ratio: 1;
+}
+
+.exhibit__caption {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: var(--fs-s);
+  color: var(--ink-soft);
+}
+
+.protocol {
+  grid-area: protocol;
+  position: relative;
+  padding: 28px 32px 28px 72px;
+  border-top: 2px solid var(--ink);
+  background-color: var(--sheet);
+}
+
+.protocol::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 2px;
+  background-color: var(--red);
+  opacity: 0.5;
+}
+
+.protocol__title {
+  font-family: var(--font-head);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.protocol__list {
+  margin-top: 16px;
+  list-style: none;
+}
+
+.protocol__item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 220px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.protocol__step {
+  font-family: var(--font-head);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--red);
+}
+
+.protocol__name {
+  font-family: var(--font-head);
+  font-size: var(--fs-l);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.protocol__text {
+  max-width: 40em;
+}
+
+.protocol__control {
+  justify-self: end;
+  padding: 2px 8px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.protocol__note {
+  margin-top: 16px;
+  max-width: 52em;
+  font-size: var(--fs-s);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .intro {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "case"
+      "exhibit"
+      "protocol";
+  }
+
+  .exhibit {
+    max-width: 320px;
+  }
+
+  .protocol {
+    padding-left: 32px;
+  }
+
+  .protocol::before {
+    left: 16px;
+  }
+
+  .protocol__item {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .protocol__control {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

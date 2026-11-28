@@ -1,0 +1,356 @@
+@import url("fonts.css");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --paper: #f2ede1;
+  --paper-deep: #e7dfcb;
+  --sheet: #fbf9f3;
+  --ink: #1f1c17;
+  --ink-soft: #5d5647;
+  --rule: #cdc3aa;
+  --folder: #c7a75e;
+  --red: #b0281f;
+  --green: #2e6a3c;
+
+  /* Модульная шкала 1.25 от 16px */
+  --fs-xs: 0.8rem;
+  --fs-s: 0.9rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 1.563rem;
+  --fs-2xl: 1.953rem;
+  --fs-3xl: 3.052rem;
+  --fs-4xl: 4.768rem;
+
+  --font-head: "Oswald", "Arial Narrow", sans-serif;
+  --font-text: "PT Serif", Georgia, serif;
+  --font-mono: "PT Mono", "Courier New", monospace;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Тонкая линовка, как на бланке протокола */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgb(205 195 170 / 0.35) 31px 32px
+  );
+}
+
+a {
+  color: inherit;
+}
+
+.header {
+  border-bottom: 3px double var(--ink);
+  background-color: var(--paper);
+}
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.logo__mark {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+}
+
+.logo__mark::before,
+.logo__mark::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: var(--ink);
+}
+
+.logo__mark::before {
+  top: 4px;
+  left: 4px;
+  box-shadow: 8px 0 0 var(--ink);
+}
+
+.logo__mark::after {
+  bottom: 4px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--red);
+}
+
+.logo:hover .logo__mark::after {
+  background-color: var(--ink);
+}
+
+.nav {
+  margin-left: auto;
+}
+
+.nav__list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav__link {
+  font-family: var(--font-mono);
+  font-size: var(--fs-s);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid transparent;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  border-bottom-color: var(--ink);
+}
+
+.header__player {
+  font-family: var(--font-mono);
+  font-size: var(--fs-s);
+  color: var(--ink-soft);
+}
+
+.header__player-name {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--ink);
+  background-color: var(--paper-deep);
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+
+.button {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--ink);
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--fs-s);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.button--ghost {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+.button--ghost:hover,
+.button--ghost:focus-visible {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.button--danger {
+  border-color: var(--red);
+  background-color: transparent;
+  color: var(--red);
+}
+
+.button--danger:hover,
+.button--danger:focus-visible {
+  background-color: var(--red);
+  color: var(--paper);
+}
+
+.print {
+  display: block;
+  width: 100%;
+  height: auto;
+  shape-rendering: crispEdges;
+}
+
+.print__paper {
+  fill: #fff;
+}
+
+.print__cell {
+  fill: var(--ink);
+}
+
+.print__cell--animated {
+  opacity: 0;
+  animation: cell-in 0.25s steps(2) forwards;
+  animation-delay: calc(var(--i) * 28ms);
+}
+
+@keyframes cell-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  padding: 2px 10px;
+  border: 3px solid currentColor;
+  font-family: var(--font-head);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-color: rgb(251 249 243 / 0.85);
+  transform: translate(-50%, -50%) rotate(var(--stamp-angle, -12deg));
+  animation: stamp-in 0.28s cubic-bezier(0.3, 1.6, 0.6, 1);
+  pointer-events: none;
+}
+
+.stamp--ok {
+  color: var(--green);
+}
+
+.stamp--fail {
+  color: var(--red);
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--stamp-angle, -12deg)) scale(2.4);
+  }
+}
+
+.modal {
+  margin: auto;
+  width: min(520px, calc(100% - 32px));
+  padding: 28px 32px 24px;
+  border: 2px solid var(--ink);
+  background-color: var(--sheet);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.modal::backdrop {
+  background-color: rgb(31 28 23 / 0.6);
+}
+
+.modal[open] {
+  animation: modal-in 0.25s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: rotate(-2deg) scale(0.94);
+  }
+}
+
+.modal__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.modal__title {
+  margin: 4px 0 12px;
+  font-family: var(--font-head);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.modal__text {
+  margin-bottom: 8px;
+}
+
+.modal__list {
+  margin: 8px 0 8px 20px;
+}
+
+.modal__actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .header__inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav {
+    margin-left: 0;
+  }
+}

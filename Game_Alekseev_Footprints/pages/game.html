@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Следы — расследование</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/game.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="../index.html" aria-label="Следы — на главную">
+        <span class="logo__mark"></span>
+        Следы
+      </a>
+      <p class="header__player">Следователь: <span class="header__player-name"></span></p>
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../index.html">Заставка</a></li>
+          <li><a class="nav__link" href="rating.html">Рейтинг</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="game">
+    <section class="hud" aria-label="Состояние игры">
+      <div class="hud__level">
+        <span class="hud__caption">Уровень <span class="hud__level-num">1</span> из 3</span>
+        <span class="hud__level-title">Опознание</span>
+      </div>
+      <ol class="hud__steps" aria-label="Уровни"></ol>
+      <dl class="hud__stats">
+        <div class="hud__stat">
+          <dt class="hud__caption">Раунд</dt>
+          <dd class="hud__value hud__round">1/4</dd>
+        </div>
+        <div class="hud__stat">
+          <dt class="hud__caption">Очки</dt>
+          <dd class="hud__value hud__score">0</dd>
+        </div>
+        <div class="hud__stat">
+          <dt class="hud__caption">Ошибки</dt>
+          <dd class="hud__value hud__errors">0/5</dd>
+        </div>
+        <div class="hud__stat">
+          <dt class="hud__caption">Время</dt>
+          <dd class="hud__value hud__time">90</dd>
+        </div>
+      </dl>
+      <div class="hud__actions">
+        <button class="button button--ghost hud__action hud__skip" type="button">Пропустить уровень</button>
+        <button class="button button--danger hud__action hud__quit" type="button">Завершить уровень</button>
+      </div>
+      <div class="hud__timer" aria-hidden="true"><span class="hud__timer-fill"></span></div>
+    </section>
+
+    <p class="task" aria-live="polite"></p>
+
+    <section class="stage" aria-label="Игровое поле"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>Курсовая работа «Верстка и прототипирование сайтов»</span>
+      <span>Алексеев, СПбПУ, 2026</span>
+    </div>
+  </footer>
+
+  <dialog class="modal">
+    <p class="modal__label"></p>
+    <h2 class="modal__title"></h2>
+    <div class="modal__content"></div>
+    <div class="modal__actions"></div>
+  </dialog>
+
+  <script src="../scripts/prints.js"></script>
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/game.js"></script>
+</body>
+
+</html>

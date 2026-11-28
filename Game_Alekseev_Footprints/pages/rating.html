@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Следы — итоги и рейтинг</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../styles/rating.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="../index.html" aria-label="Следы — на главную">
+        <span class="logo__mark"></span>
+        Следы
+      </a>
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="../index.html">Заставка</a></li>
+          <li><a class="nav__link nav__link--active" href="rating.html">Рейтинг</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="results">
+    <section class="verdict" aria-labelledby="verdict-title">
+      <p class="verdict__label">Заключение по делу</p>
+      <h1 class="verdict__title" id="verdict-title">Итоги</h1>
+      <p class="verdict__player"></p>
+      <div class="verdict__score">
+        <span class="verdict__score-value">0</span>
+        <span class="verdict__score-unit">очков</span>
+      </div>
+      <dl class="verdict__facts"></dl>
+      <div class="verdict__actions">
+        <a class="button" href="game.html">Новое дело</a>
+        <a class="button button--ghost" href="../index.html">Сменить следователя</a>
+      </div>
+      <div class="history">
+        <h2 class="history__title">Мои прошлые дела</h2>
+        <ol class="history__list"></ol>
+      </div>
+    </section>
+
+    <section class="rating" aria-labelledby="rating-title">
+      <h2 class="rating__title" id="rating-title">Картотека следователей</h2>
+      <table class="rating__table">
+        <thead>
+          <tr>
+            <th class="rating__cell rating__cell--place" scope="col">№</th>
+            <th class="rating__cell" scope="col">Следователь</th>
+            <th class="rating__cell rating__cell--num" scope="col">Уровни</th>
+            <th class="rating__cell rating__cell--num" scope="col">Очки</th>
+          </tr>
+        </thead>
+        <tbody class="rating__body"></tbody>
+      </table>
+      <p class="rating__empty" hidden>Картотека пока пуста. Станьте первым.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>Курсовая работа «Верстка и прототипирование сайтов»</span>
+      <span>Алексеев, СПбПУ, 2026</span>
+    </div>
+  </footer>
+
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/rating.js"></script>
+</body>
+
+</html>
