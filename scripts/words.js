@@ -15,7 +15,7 @@ let dragKey = null;
 let dragOffset = { x: 0, y: 0 };
 let topZ = 1;
 
-const alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+const alphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyz";
 
 function letterIndex(char) {
   return alphabet.indexOf(char.toLowerCase());
@@ -81,7 +81,7 @@ function createElement(key) {
     dragKey = key;
     const rect = el.getBoundingClientRect();
     dragOffset = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    
+
     e.dataTransfer.setData("text/plain", key);
     e.dataTransfer.effectAllowed = "move";
 
@@ -122,7 +122,7 @@ function render() {
       source.append(el);
     } else {
       el.classList.add("word--in-field");
-      
+
       el.style.setProperty("--word-bg", item.fieldColor);
       el.style.left = `${item.x}px`;
       el.style.top = `${item.y}px`;
@@ -139,7 +139,7 @@ function allowDrop(zone) {
     e.preventDefault();
     zone.classList.add(`${zone.classList[0]}--over`);
   });
-  
+
   zone.addEventListener("dragleave", (e) => {
     zone.classList.remove(`${zone.classList[0]}--over`);
   });
@@ -162,7 +162,7 @@ field.addEventListener("drop", (e) => {
 
   const maxX = field.clientWidth - width;
   const maxY = field.clientHeight - height;
-  
+
   item.x = Math.min(Math.max(e.clientX - rect.left - dragOffset.x, 0), maxX);
   item.y = Math.min(Math.max(e.clientY - rect.top - dragOffset.y, 0), maxY);
   item.z = ++topZ;
@@ -185,7 +185,7 @@ source.addEventListener("drop", (e) => {
 
   item.location = "source";
   item.returned = true;
-  
+
   render();
 });
 
