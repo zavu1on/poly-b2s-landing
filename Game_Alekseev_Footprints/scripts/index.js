@@ -7,7 +7,7 @@ const frame = document.querySelector(".exhibit__frame");
 const caption = document.querySelector(".exhibit__caption");
 const exhibitIndex = document.querySelector(".exhibit__index");
 
-const NAME_PATTERN = /^[A-Za-zА-Яа-яее0-9 _-]{2,20}$/;
+const NAME_PATTERN = /^[A-Za-zА-Яа-яЁё0-9 _-]{2,20}$/;
 
 // Если игрок уже заходил, подставляем имя и показываем лучший результат
 const savedName = GameStore.getPlayer();
@@ -31,7 +31,8 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = input.value.trim().replace(/\s+/g, " ");
   if (!NAME_PATTERN.test(name)) {
-    error.textContent = "Имя должно содержать от 2 до 20 букв, цифр, пробелов или дефисов.";
+    error.textContent =
+      "Имя должно содержать от 2 до 20 букв, цифр, пробелов, дефисов или подчёркиваний.";
     input.classList.add("login__input--invalid");
     input.focus();
     return;

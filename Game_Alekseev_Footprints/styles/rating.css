@@ -50,6 +50,10 @@
   border-bottom: 1px solid var(--ink);
 }
 
+.verdict__score[hidden] {
+  display: none;
+}
+
 .verdict__score-value {
   font-family: var(--font-head);
   font-size: var(--fs-4xl);
@@ -218,10 +222,26 @@ thead .rating__cell {
 
 @media (max-width: 860px) {
   .results {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .verdict {
+    overflow: hidden;
+  }
+
+  .verdict__title {
+    font-size: var(--fs-2xl);
   }
 
   .verdict__stamp {
     font-size: var(--fs-l);
+  }
+
+  .rating__cell {
+    padding-inline: 6px;
+  }
+
+  .rating {
+    overflow-x: auto;
   }
 }
