@@ -48,9 +48,11 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   /* Тонкая линовка, как на бланке протокола */
-  background-image: repeating-linear-gradient(to bottom,
-      transparent 0 31px,
-      rgb(205 195 170 / 0.35) 31px 32px);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgb(205 195 170 / 0.35) 31px 32px
+  );
 }
 
 a {

@@ -30,7 +30,9 @@ function formatDate(iso) {
 }
 
 // Счетчик очков «докручивается» от нуля до итогового значения
+// Ширина под итоговое число резервируется заранее, чтобы штамп и кнопки не сдвигались во время счета
 function countUp(node, target) {
+  node.style.minWidth = `${String(target).length}ch`;
   const start = performance.now();
   const duration = 1200;
   const step = (now) => {

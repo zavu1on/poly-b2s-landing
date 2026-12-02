@@ -353,9 +353,11 @@
   height: 480px;
   border: 1px solid var(--ink);
   background-color: var(--paper-deep);
-  background-image: repeating-linear-gradient(45deg,
-      transparent 0 9px,
-      rgb(31 28 23 / 0.05) 9px 10px);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 9px,
+    rgb(31 28 23 / 0.05) 9px 10px
+  );
   overflow: hidden;
 }
 
@@ -363,12 +365,29 @@
   --col: var(--col-wide);
   --row: var(--row-wide);
   position: absolute;
-  left: calc((var(--col) + 0.5) * 100% / var(--cols) - var(--card-size) / 2 + var(--jx, 0) * var(--jitter-x));
-  top: calc((var(--row) + 0.5) * 100% / var(--rows) - var(--card-size) / 2 + var(--jy, 0) * var(--jitter-y));
+  left: calc(
+    (var(--col) + 0.5) *
+    100% /
+    var(--cols) -
+    var(--card-size) /
+    2 +
+    var(--jx, 0) *
+    var(--jitter-x)
+  );
+  top: calc(
+    (var(--row) + 0.5) *
+    100% /
+    var(--rows) -
+    var(--card-size) /
+    2 +
+    var(--jy, 0) *
+    var(--jitter-y)
+  );
   width: var(--card-size);
   cursor: grab;
   touch-action: none;
-  animation: deal-in 0.35s var(--delay, 0ms) backwards, drift var(--drift-time, 6s) var(--drift-delay, 0s) ease-in-out infinite alternate;
+  animation: deal-in 0.35s var(--delay, 0ms) backwards, drift var(--drift-time, 6s)
+    var(--drift-delay, 0s) ease-in-out infinite alternate;
 }
 
 .field .evidence--wrong {
@@ -406,12 +425,16 @@
   width: 100%;
   height: 100%;
   shape-rendering: crispEdges;
-  -webkit-mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%),
-      transparent var(--lens),
-      #000 calc(var(--lens) + 6px));
-  mask-image: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%),
-      transparent var(--lens),
-      #000 calc(var(--lens) + 6px));
+  -webkit-mask-image: radial-gradient(
+    circle at var(--lx, 50%) var(--ly, 50%),
+    transparent var(--lens),
+    #000 calc(var(--lens) + 6px)
+  );
+  mask-image: radial-gradient(
+    circle at var(--lx, 50%) var(--ly, 50%),
+    transparent var(--lens),
+    #000 calc(var(--lens) + 6px)
+  );
   pointer-events: none;
 }
 
@@ -531,9 +554,11 @@
 }
 
 .sorter__lane--reject {
-  background-image: repeating-linear-gradient(-45deg,
-      transparent 0 14px,
-      rgb(176 40 31 / 0.06) 14px 16px);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 14px,
+    rgb(176 40 31 / 0.06) 14px 16px
+  );
 }
 
 .sorter__lane--current {
@@ -654,7 +679,6 @@
 }
 
 @media (max-width: 900px) {
-
   .stage--identify,
   .stage--mask {
     grid-template-columns: 1fr;
