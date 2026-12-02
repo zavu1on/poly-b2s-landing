@@ -12,7 +12,7 @@ const LEVELS = [
     maxErrors: 5,
     mult: 1, // множитель победных очков и штрафа
     rules: [
-      "Слева лежит образец из картотеки, справа разложены улики.",
+      "Слева лежит образец из картотеки, а улики разложены вдоль извилистой тропы.",
       "Задание меняется от раунда к раунду: нужно найти либо следы образца, либо подделки.",
       "Настоящие следы бывают повернуты на 90° или 180°, сдвинуты и испачканы, а зеркальная копия считается подделкой.",
       "Чтобы отметить улику, щелкните по ней дважды.",
@@ -266,13 +266,31 @@ function renderReference(etalon) {
   return box;
 }
 
+// Бюджет подбора раскладки тропы: число вариантов и время (мс)
+const MAX_VARIANTS = 2000;
+const TRAIL_BUDGET = 15;
+
+// Проявление улик первого уровня: сдвиг между карточками, задержка пикселей и шаг между ними (мс)
+const REVEAL_STAGGER = 100;
+const REVEAL_LEAD = 200;
+const REVEAL_STEP = 5;
+
 // Карточка-улика
-function renderEvidence(grid, index, extraClass = "") {
+// reveal — след проявляется по пикселям: карточка появляется быстро, пиксели идут следом
+function renderEvidence(grid, index, extraClass = "", { reveal = false } = {}) {
   const card = el("div", `evidence ${extraClass}`.trim());
   card.style.setProperty("--tilt", `${randInt(-4, 4)}deg`);
-  card.style.setProperty("--delay", `${index * 70}ms`);
+  card.style.setProperty("--delay", `${index * (reveal ? REVEAL_STAGGER : 70)}ms`);
   const frame = el("div", "evidence__frame");
-  frame.append(Prints.render(grid));
+  frame.append(
+    reveal
+      ? Prints.render(grid, {
+          animated: true,
+          step: REVEAL_STEP,
+          delay: index * REVEAL_STAGGER + REVEAL_LEAD,
+        })
+      : Prints.render(grid),
+  );
   card.append(frame, el("span", "evidence__number", `№ ${index + 1}`));
   return card;
 }
@@ -484,6 +502,96 @@ function finishGame(status) {
   window.location.href = "rating.html";
 }
 
+// Плавная кривая Безье через опорные точки (Catmull-Rom)
+function smoothPath(points) {
+  let d = `M${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(points.length - 1, i + 2)];
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += ` C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return d;
+}
+
+// Те же кубические сегменты, что строит smoothPath, но в JS без обращений к DOM
+function trailCurve(points) {
+  const last = points.length - 1;
+  const segs = points.slice(0, last).map((_, i) => {
+    const p0 = points[Math.max(0, i - 1)];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[Math.min(last, i + 2)];
+    return [
+      p1,
+      { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 },
+      { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 },
+      p2,
+    ];
+  });
+  const pointAt = ([a, b, c, d], t) => {
+    const u = 1 - t;
+    const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+    return {
+      x: k[0] * a.x + k[1] * b.x + k[2] * c.x + k[3] * d.x,
+      y: k[0] * a.y + k[1] * b.y + k[2] * c.y + k[3] * d.y,
+    };
+  };
+  const tangentAt = ([a, b, c, d], t) => {
+    const u = 1 - t;
+    const k = [3 * u * u, 6 * u * t, 3 * t * t];
+    return {
+      x: k[0] * (b.x - a.x) + k[1] * (c.x - b.x) + k[2] * (d.x - c.x),
+      y: k[0] * (b.y - a.y) + k[1] * (c.y - b.y) + k[2] * (d.y - c.y),
+    };
+  };
+  // точка на расстоянии len от начала (или от конца) сегмента, длина считается по ломаной
+  const alongSeg = (seg, len, fromEnd) => {
+    let prev = pointAt(seg, fromEnd ? 1 : 0);
+    let run = 0;
+    for (let k = 1; k <= 24; k++) {
+      const q = pointAt(seg, fromEnd ? 1 - k / 24 : k / 24);
+      const step = Math.hypot(q.x - prev.x, q.y - prev.y);
+      if (run + step >= len) {
+        const f = (len - run) / (step || 1);
+        return { x: prev.x + (q.x - prev.x) * f, y: prev.y + (q.y - prev.y) * f };
+      }
+      run += step;
+      prev = q;
+    }
+    return prev;
+  };
+  return {
+    // точка и касательная пути с координатой target по главной оси (путь монотонен по ней)
+    at(target, byX) {
+      const key = byX ? "x" : "y";
+      let seg = segs.find((s) => s[3][key] >= target) || segs[segs.length - 1];
+      if (seg[0][key] > target) seg = segs[0];
+      let lo = 0;
+      let hi = 1;
+      for (let step = 0; step < 20; step++) {
+        const mid = (lo + hi) / 2;
+        if (pointAt(seg, mid)[key] < target) lo = mid;
+        else hi = mid;
+      }
+      const t = (lo + hi) / 2;
+      return { p: pointAt(seg, t), tan: tangentAt(seg, t) };
+    },
+    // концы кривой и точки на расстоянии inset от каждого конца
+    ends(inset) {
+      return [
+        points[0],
+        alongSeg(segs[0], inset, false),
+        alongSeg(segs[segs.length - 1], inset, true),
+        points[last],
+      ];
+    },
+  };
+}
+
 // Уровень 1: опознание двойным кликом
 
 const identifyLevel = {
@@ -515,13 +623,192 @@ const identifyLevel = {
         : `Среди улик ${this.targets} подделки. Найдите их двойным кликом.`,
     );
 
-    const board = el("div", "board");
-    items.forEach((item, i) => {
-      const card = renderEvidence(item.grid, i);
+    this.buildTrail(items);
+    elements.stage.replaceChildren(renderReference(etalon), this.table);
+    this.layoutTrail();
+    this.observer = new ResizeObserver(() => this.layoutTrail());
+    this.observer.observe(this.table);
+  },
+
+  // Стол с тропой: улики создаются один раз, а их положение считается в layoutTrail
+  buildTrail(items) {
+    this.observer?.disconnect();
+    const svgNs = "http://www.w3.org/2000/svg";
+    this.table = el("div", "trail");
+    this.canvas = document.createElementNS(svgNs, "svg");
+    this.canvas.setAttribute("class", "trail__canvas");
+    this.canvas.setAttribute("aria-hidden", "true");
+    this.path = document.createElementNS(svgNs, "path");
+    this.path.setAttribute("class", "trail__path");
+    this.canvas.append(this.path);
+    this.table.append(this.canvas);
+
+    this.cards = items.map((item, i) => {
+      const card = renderEvidence(item.grid, i, "trail__item", { reveal: true });
       card.addEventListener("dblclick", () => this.check(card, item.isTarget));
-      board.append(card);
+      this.table.append(card);
+      return card;
     });
-    elements.stage.replaceChildren(renderReference(etalon), board);
+
+    // Варианты раскладки создаются лениво и хранятся весь раунд: при ресайзе набор
+    // не меняется, поэтому раскладка не тасуется без нужды
+    this.count = items.length;
+    this.variants = [];
+    this.calm = this.makeVariant(true);
+    this.lastWidth = 0;
+  },
+
+  // Случайные параметры тропы (доли от -1 до 1); calm — запасной вариант без разброса
+  makeVariant(calm = false) {
+    const count = this.count;
+    const rnd = (min, max) => min + Math.random() * (max - min);
+    const sign = Math.random() < 0.5 ? 1 : -1;
+    return {
+      calm,
+      bends: Array.from({ length: count + 2 }, (_, j) =>
+        calm
+          ? j % 2
+            ? 1
+            : -1
+          : (j % 2 ? sign : -sign) * rnd(0.3, 1) * (Math.random() < 0.1 ? -1 : 1),
+      ),
+      // карточки смещены от тропы в ту же сторону, куда уходит её изгиб: соседи расходятся дальше
+      flip: calm ? 1 : -sign,
+      along: Array.from({ length: count }, () => (calm ? 0 : rnd(-1, 1))),
+      reach: Array.from({ length: count }, () => (calm ? 0 : rnd(-1, 1))),
+      angle: Array.from({ length: count }, () => (calm ? 0 : rnd(-8, 8))),
+    };
+  },
+
+  // Пересчёт геометрии: перебираем варианты, пока карточки не перестанут пересекаться.
+  // Расчёт идёт в JS без DOM, в разметку пишется только выбранный вариант
+  layoutTrail() {
+    const width = this.table.clientWidth;
+    if (!width || width === this.lastWidth) return;
+    this.lastWidth = width;
+    const size = { w: this.cards[0].offsetWidth, h: this.cards[0].offsetHeight };
+    // Лестница отбора: все проверки, затем без «не сетки», затем ещё и без открытых концов.
+    // Если за бюджет ничего не нашлось, берём спокойный вариант
+    const started = performance.now();
+    let best = null; // первый вариант, прошедший все проверки
+    let noLoose = null;
+    let basic = null;
+    for (let i = 0; i < MAX_VARIANTS; i++) {
+      if (i >= this.variants.length) this.variants.push(this.makeVariant());
+      const placed = this.placeTrail(this.variants[i], width, size);
+      if (placed.ok) {
+        best = placed;
+        break;
+      }
+      if (placed.inside && placed.apart) {
+        basic ||= placed;
+        if (placed.openEnds) noLoose ||= placed;
+      }
+      if (i % 50 === 49 && performance.now() - started > TRAIL_BUDGET) break;
+    }
+    const placed = best || noLoose || basic || this.placeTrail(this.calm, width, size);
+    this.tier = best ? 0 : noLoose ? 1 : basic ? 2 : 3;
+    this.applyTrail(placed, width, size);
+  },
+
+  // Записывает в DOM путь, размеры стола и положение карточек выбранного варианта
+  applyTrail(placed, width, size) {
+    const { w, h } = size;
+    const { points, height, boxes, variant } = placed;
+    this.path.setAttribute("d", smoothPath(points));
+    this.canvas.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    this.canvas.setAttribute("width", width);
+    this.canvas.setAttribute("height", height);
+    this.table.style.height = `${height}px`;
+    this.cards.forEach((card, i) => {
+      card.style.left = `${boxes[i].cx - w / 2}px`;
+      card.style.top = `${boxes[i].cy - h / 2}px`;
+      card.style.setProperty("--tilt", `${variant.angle[i]}deg`);
+    });
+  },
+
+  placeTrail(variant, width, size) {
+    const count = this.cards.length;
+    const wide = width >= 640; // на широком столе тропа идёт змейкой, на узком — сверху вниз
+    const { w, h } = size;
+    const reach = wide ? h * 0.45 : Math.min((width - w) / 2 - 32, w * 0.8);
+    const height = wide ? Math.max(width * 0.56, h * 2.2) : 48 + (count - 1) * h * 0.66 + h;
+    const edge = 6; // запас, чтобы концы тропы были видны у краёв стола
+
+    // Опорные точки тропы: два конца у краёв стола и по одной точке под каждую улику
+    const amp = wide ? (height - h) / 2 - 14 : Math.min(width * 0.05, 16);
+    const margin = (wide ? w : h) / 2 + 20; // от края стола до первой улики
+    const full = wide ? width : height;
+    const slots = this.cards.map((_, i) => margin + ((full - 2 * margin) * i) / (count - 1));
+    const axis = [edge, ...slots, full - edge];
+    const points = variant.bends.map((bend, j) =>
+      wide ? { x: axis[j], y: height / 2 + bend * amp } : { x: width / 2 + bend * amp, y: axis[j] },
+    );
+
+    // Каждая улика стоит у своей опорной точки, сдвинутой вдоль пути и по нормали
+    const curve = trailCurve(points);
+    const pitch = (full - 2 * margin) / (count - 1);
+    const rad = variant.angle.map((deg) => (deg * Math.PI) / 180);
+    const boxes = this.cards.map((_, i) => {
+      const target = slots[i] + variant.along[i] * pitch * 0.05;
+      const { p, tan } = curve.at(target, wide);
+      const len = Math.hypot(tan.x, tan.y) || 1;
+      const nx = -tan.y / len;
+      const ny = tan.x / len;
+      const dist = reach * (1 + variant.reach[i] * 0.12);
+      const hw = (Math.abs(w * Math.cos(rad[i])) + Math.abs(h * Math.sin(rad[i]))) / 2;
+      const hh = (Math.abs(w * Math.sin(rad[i])) + Math.abs(h * Math.cos(rad[i]))) / 2;
+      let side = (i % 2 ? 1 : -1) * variant.flip; // левая и правая «нога» по очереди
+      // у края стола карточка переходит на другую сторону тропы, чтобы не выйти за границу
+      const y = p.y + ny * side * dist;
+      if (wide && (y - hh - 2 < 0 || y + hh + 2 > height)) side = -side;
+      let cx = p.x + nx * side * dist;
+      // у крутого участка тропы карточку прижимаем к краю стола (оставляя видным конец тропы), а не выбрасываем вариант
+      if (wide) cx = Math.min(width - hw - 24, Math.max(hw + 24, cx));
+      return { cx, cy: p.y + ny * side * dist, hw, hh };
+    });
+
+    const gap = 6;
+    const inside = boxes.every(
+      (r) =>
+        r.cx - r.hw >= 2 &&
+        r.cx + r.hw <= width - 2 &&
+        r.cy - r.hh >= 2 &&
+        r.cy + r.hh <= height - 2,
+    );
+    const apart = boxes.every((r, i) =>
+      boxes.every(
+        (q, j) =>
+          j <= i ||
+          Math.abs(r.cx - q.cx) >= r.hw + q.hw + gap ||
+          Math.abs(r.cy - q.cy) >= r.hh + q.hh + gap,
+      ),
+    );
+    // концы тропы не должны прятаться под карточками
+    const openEnds = curve
+      .ends(14)
+      .every((e) =>
+        boxes.every((r) => Math.abs(e.x - r.cx) > r.hw + 4 || Math.abs(e.y - r.cy) > r.hh + 4),
+      );
+    // на широком столе раскладка не должна превращаться в сетку: нужны разные уровни по высоте
+    let loose = true;
+    if (wide) {
+      const ys = boxes.map((r) => r.cy).sort((m, n) => m - n);
+      const levels = ys.filter((y, i) => i === 0 || y - ys[i - 1] > h * 0.25).length;
+      const row = ys.some((y, i) => i >= 2 && y - ys[i - 2] < h * 0.15);
+      loose = levels >= 4 && !row;
+    }
+    return {
+      ok: inside && apart && openEnds && loose,
+      inside,
+      apart,
+      openEnds,
+      loose,
+      points,
+      height,
+      boxes,
+      variant,
+    };
   },
 
   check(card, isTarget) {
@@ -540,7 +827,10 @@ const identifyLevel = {
     }
   },
 
-  teardown() {},
+  teardown() {
+    this.observer?.disconnect();
+    this.observer = null;
+  },
 };
 
 // Уровень 2: маска, лупа и перетаскивание
@@ -582,7 +872,10 @@ const maskLevel = {
     const field = el("div", "field");
     elements.stage.replaceChildren(side, field);
 
-    // Случайная раскладка: улики занимают перемешанные ячейки сетки 4 × 2 со смещением
+    // Случайная раскладка: улики занимают перемешанные ячейки сетки.
+    // Номер ячейки переводится в колонку и ряд для двух сеток: 4 × 2 (широкое поле)
+    // и 2 × 4 (узкое поле); какая из них действует, решает CSS. Разброс и дрейф
+    // хранятся как доли от максимальной амплитуды, которую задаёт CSS.
     const slots = shuffle([...Array(cfg.cards).keys()]);
     const driftTime = Math.max(2.5, cfg.drift - state.round * 1.4);
     items.forEach((item, i) => {
@@ -590,12 +883,15 @@ const maskLevel = {
       const frame = card.querySelector(".evidence__frame");
       frame.append(Prints.renderMask(cfg.maskDensity));
 
-      const col = slots[i] % 4;
-      const row = Math.floor(slots[i] / 4);
-      card.style.left = `calc(${(col + 0.5) * 25}% - var(--card-size) / 2 + ${randInt(-18, 18)}px)`;
-      card.style.top = `calc(${(row + 0.5) * 50}% - var(--card-size) / 2 + ${randInt(-24, 24)}px)`;
-      card.style.setProperty("--drift-x", `${randInt(-22, 22)}px`);
-      card.style.setProperty("--drift-y", `${randInt(-18, 18)}px`);
+      const slot = slots[i];
+      card.style.setProperty("--col-wide", slot % 4);
+      card.style.setProperty("--row-wide", Math.floor(slot / 4));
+      card.style.setProperty("--col-narrow", slot % 2);
+      card.style.setProperty("--row-narrow", Math.floor(slot / 2));
+      card.style.setProperty("--jx", (randInt(-18, 18) / 18).toFixed(3));
+      card.style.setProperty("--jy", (randInt(-24, 24) / 24).toFixed(3));
+      card.style.setProperty("--dx", (randInt(-22, 22) / 22).toFixed(3));
+      card.style.setProperty("--dy", (randInt(-18, 18) / 18).toFixed(3));
       card.style.setProperty(
         "--drift-time",
         `${(driftTime * (0.8 + Math.random() * 0.4)).toFixed(2)}s`,

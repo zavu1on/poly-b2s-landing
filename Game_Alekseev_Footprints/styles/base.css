@@ -48,11 +48,9 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   /* Тонкая линовка, как на бланке протокола */
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 31px,
-    rgb(205 195 170 / 0.35) 31px 32px
-  );
+  background-image: repeating-linear-gradient(to bottom,
+      transparent 0 31px,
+      rgb(205 195 170 / 0.35) 31px 32px);
 }
 
 a {
@@ -130,17 +128,21 @@ a {
 }
 
 .nav__link {
+  --hit: 4px;
+  display: inline-block;
+  padding-block: var(--hit);
+  margin-block: calc(var(--hit) * -1);
   font-family: var(--font-mono);
   font-size: var(--fs-s);
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-bottom: 1px solid transparent;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 calc(100% - var(--hit)) / 100% 0;
 }
 
 .nav__link:hover,
 .nav__link--active {
-  border-bottom-color: var(--ink);
+  background-size: 100% 1px;
 }
 
 .header__player {
@@ -235,7 +237,7 @@ a {
 .print__cell--animated {
   opacity: 0;
   animation: cell-in 0.25s steps(2) forwards;
-  animation-delay: calc(var(--i) * 28ms);
+  animation-delay: calc(var(--base, 0ms) + var(--i) * var(--step, 28ms));
 }
 
 @keyframes cell-in {
@@ -352,5 +354,11 @@ a {
 
   .nav {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav__link {
+    --hit: 11px;
   }
 }

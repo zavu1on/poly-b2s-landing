@@ -93,6 +93,17 @@
   color: var(--ink-soft);
 }
 
+@media (max-width: 400px) {
+  .login__row {
+    flex-direction: column;
+  }
+
+  .login__input {
+    flex: none;
+    border-right: 2px solid var(--ink);
+  }
+}
+
 @keyframes shake {
   25% {
     transform: translateX(-6px);
@@ -187,7 +198,7 @@
 
 .protocol__item {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 220px;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
   gap: 16px;
   align-items: baseline;
   padding: 14px 0;
@@ -215,6 +226,7 @@
 
 .protocol__control {
   justify-self: end;
+  white-space: nowrap;
   padding: 2px 8px;
   border: 1px solid var(--ink);
   font-family: var(--font-mono);
@@ -258,5 +270,7 @@
   .protocol__control {
     grid-column: 2;
     justify-self: start;
+    white-space: normal;
+    text-align: left;
   }
 }

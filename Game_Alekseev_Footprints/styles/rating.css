@@ -245,3 +245,59 @@ thead .rating__cell {
     overflow-x: auto;
   }
 }
+
+@media (max-width: 1180px) {
+  .verdict__score {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .verdict__stamp {
+    position: static;
+    margin: 12px 10px 6px auto;
+    transform: rotate(-10deg);
+    animation-name: verdict-stamp-flow;
+  }
+
+  @keyframes verdict-stamp-flow {
+    from {
+      opacity: 0;
+      transform: rotate(-10deg) scale(3);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .verdict {
+    padding: 20px 16px;
+  }
+
+  .verdict__score-value {
+    font-size: var(--fs-3xl);
+  }
+
+  .verdict__stamp {
+    font-size: var(--fs-l);
+  }
+
+  .rating__cell {
+    padding: 8px 4px;
+    overflow-wrap: anywhere;
+  }
+
+  thead .rating__cell {
+    letter-spacing: 0.04em;
+  }
+
+  .rating__cell--place {
+    width: 28px;
+  }
+
+  .rating__cell--num {
+    white-space: nowrap;
+  }
+
+  .rating__cell--score {
+    font-size: var(--fs-m);
+  }
+}

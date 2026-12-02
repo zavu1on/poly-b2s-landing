@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "ignore": ["node_modules", "dist"]
+    "ignore": ["node_modules", "dist", "Game_Alekseev_Footprints/course-work-report"]
   },
   "formatter": {
     "enabled": true,

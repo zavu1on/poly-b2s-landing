@@ -95,8 +95,8 @@ const Prints = (() => {
       ],
     },
     {
-      id: "blade",
-      name: "Серп",
+      id: "snake",
+      name: "Змея",
       rows: [
         "............",
         ".....###....",
@@ -465,8 +465,9 @@ const Prints = (() => {
     return path;
   }
 
-  // Отрисовка следа в SVG; animated — пиксели проявляются по одному
-  function render(g, { animated = false } = {}) {
+  // Отрисовка следа в SVG; animated — пиксели проявляются по одному,
+  // step — шаг между пикселями (мс, по умолчанию 28), delay — общая задержка начала (мс)
+  function render(g, { animated = false, step = 28, delay = 0 } = {}) {
     const svg = svgRoot("print");
 
     const bg = document.createElementNS(SVG_NS, "rect");
@@ -476,6 +477,8 @@ const Prints = (() => {
     svg.append(bg);
 
     if (animated) {
+      if (step !== 28) svg.style.setProperty("--step", `${step}ms`);
+      if (delay) svg.style.setProperty("--base", `${delay}ms`);
       let i = 0;
       for (let y = 0; y < SIZE; y++) {
         for (let x = 0; x < SIZE; x++) {
